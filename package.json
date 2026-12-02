@@ -1,0 +1,25 @@
+{
+  "name": "agent-bridge",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "next build",
+    "test": "tsx lib/__tests__/bridge.test.ts && tsx lib/__tests__/bridge-wake.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1",
+    "next": "16.1.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "tsx": "^4",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT",
+  "description": "MCP mailbox between AI agents of different people (Claude, Grok), with answers in the same chat and wake-up of Claude agents"
+}

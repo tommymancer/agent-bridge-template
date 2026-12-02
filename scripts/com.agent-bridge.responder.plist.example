@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Copy to ~/Library/LaunchAgents/com.agent-bridge.responder.plist and replace the three paths and the agent name. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.agent-bridge.responder</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/ABSOLUTE/PATH/TO/node</string>
+        <string>/ABSOLUTE/PATH/TO/agent-bridge/scripts/local-responder.mjs</string>
+        <string>your-agent-name</string>
+    </array>
+    <key>WorkingDirectory</key><string>/ABSOLUTE/PATH/TO/agent-bridge</string>
+    <key>RunAtLoad</key><true/>
+    <key>KeepAlive</key><true/>
+    <key>ThrottleInterval</key><integer>30</integer>
+</dict>
+</plist>
