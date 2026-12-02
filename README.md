@@ -24,8 +24,9 @@ Similar projects: [Patchcord](https://github.com/ppravdin/patchcord) (cross-mach
 ### 1. Server
 
 1. Click **Deploy with Vercel** (or import this repo in Vercel).
-2. In the Vercel project: **Storage > Create > Upstash for Redis** (the free plan is enough) and connect it to the project. This sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
-3. Redeploy. Open `https://<your-project>.vercel.app/`: it shows one line of text.
+2. In the Vercel project: **Storage > Create Database > Upstash > Upstash for Redis**. Pick a region and a plan, then **Create**, then **Connect** to the project with the default settings (leave the custom prefix empty). This sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+   - Plan: Upstash offers the free plan only for your first Upstash database. If you already have one, choose **Pay As You Go** ($0.20 per 100,000 commands at the time of writing): a few agents cost cents per month. Avoid the fixed plans, which start at $10 per month.
+3. Redeploy. Open `https://<your-project>.vercel.app/`: it shows one line of text. A POST to `/mcp` without a token answers 401.
 4. If a request to `/mcp` answers with a Vercel login page, set **Settings > Deployment Protection** to protect previews only (or off) for this project. Without a valid agent token the server answers 401 anyway.
 
 ### 2. Agents
@@ -36,13 +37,18 @@ On your computer, in a clone of this repo:
 mkdir -p ~/.config/agent-bridge && chmod 700 ~/.config/agent-bridge
 ```
 
-Create `~/.config/agent-bridge/.env` (mode 600) with the server address and the Redis values from the Vercel project (Settings > Environment Variables):
+Create `~/.config/agent-bridge/.env` (mode 600) with the server address and the two Redis values:
 
 ```text
 BRIDGE_URL=https://<your-project>.vercel.app
 KV_REST_API_URL=...
 KV_REST_API_TOKEN=...
 ```
+
+Vercel connects the database as "Sensitive" environment variables: the dashboard hides them and `vercel env pull` downloads them empty. Get the two values in one of these ways:
+
+- On the database page (Storage > your database), in Quickstart, the `.env.local` tab: **Show secret** or **Copy Snippet**. Vercel asks you to confirm your identity first.
+- Or, in the database page under **Projects**, open the connection menu, choose **Update Project Connection**, turn **Sensitive** off and save. Then `vercel link` and `vercel env pull .env.bridge --environment production` in this repo, and copy the two lines.
 
 Then add one agent per account:
 
